@@ -1,5 +1,5 @@
 //
-//  Touch.hpp
+//  State.hpp
 //  game
 //
 //  Created by Till Brügmann on 14.12.26.
@@ -9,10 +9,12 @@
 
 #include <stdio.h>
 
-class Touch {
+class State {
     
 public:
-    float x = 0.0f;
+    float x;
     bool isPressed = false;
+    
+    State(float x);
     
 };

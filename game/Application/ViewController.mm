@@ -19,38 +19,45 @@
 
 @end
 
-@implementation ViewController {
-    CGPoint location;
-}
+@implementation ViewController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    
-    self.bridge = new Bridge();
     
     self.mtkView = [[MTKView alloc] initWithFrame:self.view.bounds];
     self.mtkView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
     
     [self.view addSubview:self.mtkView];
+    
+    const CGFloat x = 0.5 * (self.mtkView.drawableSize.width / self.mtkView.contentScaleFactor);
+    self.bridge = new Bridge(x);
+    
     self.renderer = [[SkiaRenderer alloc] initWithMTKView:self.mtkView usingBridge:self.bridge];
 }
 
 - (void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
-    UITouch *touch = touches.allObjects[0];
-    location = [touch locationInView:self.view];
-    
-    NSLog(@"%f, %f", location.x, location.y);
-}
-
-- (void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
-    
+    self.bridge->state.isPressed = true;
 }
 
 - (void)touchesMoved:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
-    UITouch *touch = touches.allObjects[0];
-    CGPoint l = [touch locationInView:self.view];
-    
-    NSLog(@"%f", l.x - location.x);
+    UITouch *touch = touches.anyObject;
+    CGFloat currentX = [touch locationInView:self.view].x;
+    CGFloat previousX = [touch previousLocationInView:self.view].x;
+
+    self.bridge->state.x += (currentX - previousX);
+}
+
+- (void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
+    self.bridge->state.isPressed = false;
+}
+
+- (void)touchesCancelled:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
+    self.bridge->state.isPressed = false;
+}
+
+- (void)dealloc {
+    delete _bridge;
+    _bridge = nullptr;
 }
 
 @end

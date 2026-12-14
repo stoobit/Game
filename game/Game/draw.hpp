@@ -9,7 +9,7 @@
 
 #include <stdio.h>
 
-#include "Bridge/Bridge.hpp"
+#include "Bridge.hpp"
 #include "include/core/SkCanvas.h"
 
 void draw(SkCanvas* canvas, Bridge* bridge);

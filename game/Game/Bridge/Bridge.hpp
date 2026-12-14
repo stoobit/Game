@@ -9,13 +9,14 @@
 
 #include <stdio.h>
 
-#include "Touch.hpp"
+#include "State.hpp"
 #include "include/core/SkPath.h"
 
 class Bridge {
     
 public:
     SkSize size;
-    Touch touch = Touch();
+    State state;
     
+    Bridge(float x);
 };

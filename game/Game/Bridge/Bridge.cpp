@@ -6,3 +6,7 @@
 //
 
 #include "Bridge.hpp"
+
+Bridge::Bridge(float x): state(x) {
+    
+}
