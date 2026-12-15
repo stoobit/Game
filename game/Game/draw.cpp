@@ -8,23 +8,20 @@
 #include <algorithm>
 
 #include "draw.hpp"
+#include "Player.hpp"
 #include "include/core/SkSize.h"
 
-int offsetX = 0;
-
+int tick = 0;
 void draw(SkCanvas* canvas, Bridge* bridge) {
     SkSize& size = bridge->size;
+    State& state = bridge->state;
     
-    State touch = bridge->state;
-    if (!touch.isPressed) offsetX += 1;
-    
-    
+    // Background
     canvas->clear(SkColorSetRGB(24, 24, 32));
     
-    SkPaint paint;
-    paint.setAntiAlias(true);
-    paint.setColor(SkColorSetRGB(0, 210, 255));
+    // Player
+    Player::draw(canvas, bridge, tick);
     
-    float x = std::clamp(touch.x, 0.0f, size.height()); 
-    canvas->drawCircle(x, size.height() / 2 + sin(offsetX * 0.05) * 50, 80, paint);
+    // Tick
+    tick += 1;
 }
