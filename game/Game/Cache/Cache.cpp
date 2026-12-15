@@ -6,3 +6,6 @@
 //
 
 #include "Cache.hpp"
+
+sk_sp<SkImage> Cache::fallingCharacter = nullptr;
+sk_sp<SkImage> Cache::floatingCharacter = nullptr;

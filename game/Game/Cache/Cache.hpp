@@ -5,9 +5,15 @@
 //  Created by Till Brügmann on 15.12.26.
 //
 
-#ifndef Cache_hpp
-#define Cache_hpp
+#pragma once
 
 #include <stdio.h>
+#include "include/core/SkImage.h"
 
-#endif /* Cache_hpp */
+class Cache {
+  
+public:
+    static sk_sp<SkImage> fallingCharacter;
+    static sk_sp<SkImage> floatingCharacter;
+    
+};

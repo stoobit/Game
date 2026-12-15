@@ -9,6 +9,7 @@
 
 #include "draw.hpp"
 #include "Image.hpp"
+#include "Cache.hpp"
 #include "Bridge.hpp"
 
 #include "include/core/SkSize.h"
@@ -54,6 +55,7 @@
     _context = GrDirectContexts::MakeMetal(backendContext);
     if (!_context) return nil;
     
+    [self loadImages];
     Image::registerCodecs();
 
     return self;
@@ -92,6 +94,22 @@
         
         [commandBuffer presentDrawable:drawable];
         [commandBuffer commit];
+    }
+}
+
+- (void)loadImages {
+    // Falling Character
+    NSString *fallingPath = [[NSBundle mainBundle] pathForResource:@"falling" ofType:@"png"];
+    if (fallingPath) {
+        const char *cPath = fallingPath.UTF8String;
+        Cache::fallingCharacter = Image::loadImage(cPath);
+    }
+    
+    // Floating Character
+    NSString *floatingPath = [[NSBundle mainBundle] pathForResource:@"floating" ofType:@"png"];
+    if (floatingPath) {
+        const char *cPath = floatingPath.UTF8String;
+        Cache::fallingCharacter = Image::loadImage(cPath);
     }
 }
 

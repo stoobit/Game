@@ -6,6 +6,7 @@
 //
 
 #include "Player.hpp"
+#include "Cache.hpp"
 
 float pressedTick = 0;
 
@@ -30,7 +31,11 @@ void Player::draw(SkCanvas* canvas, Bridge* bridge, const int& tick) {
 
     float x = std::clamp(state.x - (Player::width / 2), 0.0f, size.width() - Player::width);
     float y = (size.height() - Player::height) / 2 - lift;
+    
+    SkSamplingOptions sampling(SkFilterMode::kLinear, SkMipmapMode::kLinear);
 
     const SkRect rect = SkRect::MakeXYWH(x, y, Player::width, Player::height);
-    canvas->drawRect(rect, paint);
+    const sk_sp<SkImage>& image = state.isPressed ? Cache::floatingCharacter : Cache::fallingCharacter;
+    
+    canvas->drawImageRect(image, rect, sampling);
 }
