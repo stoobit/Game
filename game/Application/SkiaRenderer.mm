@@ -8,6 +8,7 @@
 #include "SkiaRenderer.h"
 
 #include "draw.hpp"
+#include "Image.hpp"
 #include "Bridge.hpp"
 
 #include "include/core/SkSize.h"
@@ -52,6 +53,8 @@
 
     _context = GrDirectContexts::MakeMetal(backendContext);
     if (!_context) return nil;
+    
+    Image::registerCodecs();
 
     return self;
 }
